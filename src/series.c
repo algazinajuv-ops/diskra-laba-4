@@ -188,9 +188,9 @@ return (Series){0,{0}};
 }
 
 void validateTasks(){
-const char expr[] = {
-"x/(1-x-xx)",
-"(1-(1-4x)^0.5)/(2x)",
+const char *expr[] = {
+"x/(1-x-x*x)",
+"(1-(1-4*x)^0.5)/(2*x)",
 "x/(c_e^x-1)",
 "~ln(1-x)/(1-x)",
 "c_e^(c_e^x-1)",
@@ -243,7 +243,7 @@ for(int i=0; i<10; i++){
 
         double value = r.a[j]*(egf[i] ? fact : 1);
 
-        if(fabs(value-expected[i][j])>1e-8){
+        if(!isfinite(value) || fabs(value-expected[i][j])>1e-8){
             ok = 0;
         }
 

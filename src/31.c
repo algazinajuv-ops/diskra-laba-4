@@ -163,8 +163,8 @@ if(root->op=='*'){
 return root;
 }
 
-Node *makeNode(char op, Node *a, Node b){
-if(a==NULL || (b==NULL && strchr("+-/^L",op))){
+Node *makeNode(char op, Node *a, Node *b){
+if(a==NULL || (b==NULL && strchr("+-*/^L",op))){
 freeTree(a);
 freeTree(b);
 return NULL;
@@ -392,8 +392,8 @@ return a;
 }
 
 Node *unary(Parser *p){
-if(take(p,'') || take(p,'-')){
-return makeNode('',unary(p),NULL);
+if(take(p,'~') || take(p,'-')){
+return makeNode('~',unary(p),NULL);
 }
 
 if(take(p,'#')){
